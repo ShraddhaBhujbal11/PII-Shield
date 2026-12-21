@@ -1,37 +1,44 @@
-**🛡️ PII-Shield: AI-Driven Privacy Gateway**
+# 🛡️ PII-Shield – AI-Powered PII Detection & Redaction
 
-An enterprise-grade, privacy-preserving MERN middleware that intercepts raw text and files to redact Personally Identifiable Information (PII). By executing an edge-optimized BERT-base-NER Transformer model 100% locally, it functions as an on-premise compliance firewall preventing data leakage to public cloud LLMs.
+PII-Shield is a privacy-focused web application that detects and redacts Personally Identifiable Information (PII) from text and uploaded `.txt` files using regex patterns and a locally executed BERT-based NER model.
 
-**🛠️ System Architecture**
+## ✨ Key Features
 
-Ingestion Layer: Accepts text strings or batch .txt documents via a modern React interface.
+- **PII Detection:** Identifies email addresses, phone numbers, and person names.
+- **Hybrid Detection:** Combines regex matching with AI-based Named Entity Recognition.
+- **Local AI Processing:** Uses Hugging Face Transformers.js and `Xenova/bert-base-NER`.
+- **Automatic Redaction:** Replaces detected information with placeholders such as `[EMAIL_REDACTED]` and `[NAME_1]`.
+- **File Processing:** Supports uploading and redacting `.txt` files.
+- **Audit Dashboard:** Stores processing logs in MongoDB for activity tracking.
 
-Deterministic Layer (Regex): Instantly filters structured data like mobile numbers and emails.
+## 🛠️ Tech Stack
 
-Contextual Layer (Local AI): Uses an in-memory Xenova/bert-base-NER pipeline to accurately isolate entity names based on conversational context.
+- **Frontend:** React.js, Axios, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **AI/NLP:** Hugging Face Transformers.js, BERT-based NER
+- **File Handling:** Multer
 
-Tokenization Mapping: Replaces sensitive text with index-persistent tokens (e.g., [NAME_1]).
+## ⚙️ How It Works
 
-Audit Logging: Saves anonymized transaction metadata securely to MongoDB for dashboard analytics.
+1. Accepts text input or uploaded `.txt` files.
+2. Uses regex to detect structured PII such as emails and phone numbers.
+3. Uses a local BERT-based NER model to identify person names.
+4. Replaces detected information with redaction tokens.
+5. Stores processing records in MongoDB.
 
-**✨ Features**
 
-🧠 100% Local Inference: Zero outbound network requests; runs completely offline via CPU-quantized models.
+## 🔌 API Endpoints
 
-⚡ Optimized Latency: Utilizes a Singleton Pattern for model instantiation, maintaining a processing speed of <200ms.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/chat` | Redacts PII from text |
+| POST | `/api/upload` | Processes uploaded text files |
+| GET | `/api/logs` | Retrieves recent audit logs |
 
-📊 Compliance Dashboard: Real-time metrics dashboard to visualize redaction logs and threat instances.
+## 🔮 Future Improvements
 
-⚙️ Granular Policy Engine: Multi-toggle admin panel to enable/disable specific entity filters on the fly.
-
-📂 File Stream Support: Built-in multipart document stream using multer to handle batch document scrubbing.
-
-**💻 Tech Stack**
-
-Frontend: React.js, Axios, Modern Glassmorphism CSS
-
-Backend: Node.js, Express.js
-
-Database: MongoDB, Mongoose ODM
-
-AI Engine: HuggingFace Transformers.js, Xenova/bert-base-NER
+- Support for additional PII categories.
+- Improved entity detection and token mapping.
+- Configurable redaction policies.
+- Enhanced security for audit logs.
