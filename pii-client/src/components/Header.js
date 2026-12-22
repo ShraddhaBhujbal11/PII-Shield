@@ -6,7 +6,7 @@ const Header = () => (
             🛡️ Shield<span style={{ color: '#3182ce' }}>AI</span>
         </h1>
         <p style={{ color: '#718096', fontSize: '1.1rem' }}>
-            Privacy-first PII redaction powered by local Transformers.
+            Privacy-first PII redaction with reversible re-hydration, powered by a local NER model. No data leaves your machine.
         </p>
     </header>
 );

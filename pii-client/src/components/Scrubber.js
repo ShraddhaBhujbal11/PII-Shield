@@ -1,24 +1,19 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-const Scrubber = ({ onResult, setLoading }) => {
-    const [text, setText] = useState("");
+const API = 'http://localhost:3000';
 
-    // Inside Scrubber.js, ensure your handleProcess looks like this:
+const Scrubber = ({ onResult, setLoading }) => {
+    const [text, setText] = useState('');
+
     const handleProcess = async () => {
         if (!text.trim()) return;
         setLoading(true);
         try {
-            const { data } = await axios.post('http://localhost:3000/api/chat', { message: text });
-
-            // Safety: If dataReceived is somehow an object, grab the string
-            const finalString = typeof data.dataReceived === 'object'
-                ? data.dataReceived.scrubbedText
-                : data.dataReceived;
-
-            onResult(finalString);
+            const { data } = await axios.post(`${API}/api/scrub`, { text });
+            onResult(data); // { scrubbedText, sessionId, entities, metrics }
         } catch (err) {
-            alert("Backend unreachable. Ensure Node.js is running.");
+            alert('Backend unreachable or model not installed. Is the Node server running?');
         } finally {
             setLoading(false);
         }

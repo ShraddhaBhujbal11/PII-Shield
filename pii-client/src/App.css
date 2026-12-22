@@ -175,3 +175,10 @@ body {
   font-size: 12px;
   font-weight: bold;
 }
+
+/* Entity chips + errors */
+.entity-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.entity-chip { background: #2d3748; color: #e2e8f0; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.entity-chip.latency { background: #2c5282; }
+.error-text { color: #feb2b2; margin-top: 10px; font-size: 14px; }
+.copy-btn { cursor: pointer; padding: 8px 14px; border-radius: 8px; border: none; background: #3182ce; color: #fff; font-weight: 600; }

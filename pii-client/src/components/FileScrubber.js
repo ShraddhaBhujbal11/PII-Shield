@@ -4,6 +4,7 @@ import axios from 'axios';
 const FileScrubber = () => {
     const [file, setFile] = useState(null);
     const [downloadUrl, setDownloadUrl] = useState("");
+    const [info, setInfo] = useState(null);
 
     const handleFileChange = (e) => setFile(e.target.files[0]);
 
@@ -18,6 +19,7 @@ const FileScrubber = () => {
             const blob = new Blob([data.scrubbedContent], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
             setDownloadUrl(url);
+            setInfo({ entities: data.entities, metrics: data.metrics });
         } catch (err) {
             alert("File processing failed.");
         }
@@ -30,6 +32,12 @@ const FileScrubber = () => {
             <button className="process-btn" onClick={handleUpload} disabled={!file}>
                 Upload & Redact File
             </button>
+
+            {info && (
+                <p style={{ marginTop: '12px' }}>
+                    {Object.entries(info.entities).map(([t, n]) => `${t} x${n}`).join(' · ') || 'No PII found'} ({Math.round(info.metrics.totalMs)} ms)
+                </p>
+            )}
 
             {downloadUrl && (
                 <div style={{ marginTop: '15px' }}>

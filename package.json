@@ -1,11 +1,14 @@
 {
   "name": "pii-shield",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Privacy-first PII detection, redaction and reversible re-hydration using bert-base-NER + regex, fully local.",
+  "main": "server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "download-model": "node scripts/download-model.js",
+    "benchmark": "node scripts/benchmark.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "",
