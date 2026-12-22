@@ -60,7 +60,6 @@ Optional environment variables: `PORT` (3000), `MONGO_URI`, `NER_DTYPE` (`q8`), 
 
 ## Notes and Limitations
 
-- The API has no authentication and CORS is open, so run it on localhost or add auth before exposing it.
 - NER covers people, locations and organizations only; regex rules target common Indian and international formats.
 - Detection is statistical, so review output before sharing sensitive data.
 
